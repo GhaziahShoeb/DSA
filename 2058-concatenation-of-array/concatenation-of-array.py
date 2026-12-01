@@ -1,5 +1,5 @@
 class Solution:
     def getConcatenation(self, nums: list[int]) -> list[int]:
-        result = nums + nums
+        result = nums * 2
         return result
         
