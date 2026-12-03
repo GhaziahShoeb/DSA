@@ -1,15 +1,12 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        left = 0
-        right = len(nums) - 1
+    def twoSum(self, numbers: list[int], target: int) -> list[int]:
+        seen = {}
+        for i in range(len(numbers)):
+            compliment = target - numbers[i] # find compliment to search 
+            if compliment in seen: # check in dict 
+                return [seen[compliment]+ 1 , i + 1]
+            else: # store it 
+                seen[numbers[i]] = i
 
-        while left < right :
-            curr_sum = nums[left] + nums[right]
 
-            if curr_sum == target:
-                return[left+1,right+1]  # convert to 1-indexed
-            elif curr_sum <target:
-                left += 1
-            else:
-                right -= 1
-        return[]
+        
